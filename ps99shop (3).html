@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PS99 Shop — Levnější nehledejte!</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C084FC;
+    --blue: #A855F7;
+    --pink: #E879F9;
+    --dark: #0D0A14;
+    --darker: #08050F;
+    --card: #130F1E;
+    --border: rgba(168,85,247,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--darker);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999; opacity: .4;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 2.5rem;
+    background: rgba(6,6,15,0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: .875rem;
+    font-weight: 500;
+    transition: color .2s;
+    letter-spacing: .02em;
+  }
+  .nav-links a:hover { color: #fff; }
+
+  .nav-cta {
+    background: var(--gold);
+    color: #fff !important;
+    padding: .45rem 1.2rem;
+    border-radius: 99px;
+    font-weight: 700 !important;
+    font-size: .8rem !important;
+    letter-spacing: .04em !important;
+    text-transform: uppercase;
+    transition: opacity .2s !important;
+  }
+  .nav-cta:hover { opacity: .85; color: #fff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 7rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Glowing orbs */
+  .hero::before, .hero::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+  }
+  .hero::before {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(168,85,247,.35) 0%, transparent 70%);
+    top: -100px; left: -200px;
+    animation: drift1 8s ease-in-out infinite alternate;
+  }
+  .hero::after {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(232,121,249,.25) 0%, transparent 70%);
+    bottom: -50px; right: -150px;
+    animation: drift2 10s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift1 { to { transform: translate(60px, 40px); } }
+  @keyframes drift2 { to { transform: translate(-40px, -60px); } }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(192,132,252,.12);
+    border: 1px solid rgba(192,132,252,.3);
+    color: var(--gold);
+    padding: .4rem 1rem;
+    border-radius: 99px;
+    font-size: .78rem;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp .6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp .7s .1s ease both;
+  }
+
+  .hero h1 .accent-blue { color: var(--blue); }
+  .hero h1 .accent-gold { color: var(--gold); }
+  .hero h1 .accent-pink { color: var(--pink); }
+
+  .hero p {
+    max-width: 560px;
+    color: rgba(255,255,255,.55);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeUp .7s .2s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp .7s .3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #fff;
+    padding: .85rem 2.2rem;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: .95rem;
+    text-decoration: none;
+    letter-spacing: .02em;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 0 30px rgba(168,85,247,.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(168,85,247,.6); }
+
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: rgba(255,255,255,.7);
+    padding: .85rem 2.2rem;
+    border-radius: 99px;
+    font-weight: 500;
+    font-size: .95rem;
+    text-decoration: none;
+    transition: border-color .2s, color .2s;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,.3); color: #fff; }
+
+  /* ── STATS BAR ── */
+  .stats {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 0;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-top: 4rem;
+    animation: fadeUp .7s .4s ease both;
+  }
+
+  .stat {
+    padding: 1.8rem 3.5rem;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    flex: 1; min-width: 160px;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: .3rem;
+  }
+  .stat-label { font-size: .78rem; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .08em; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: rgba(255,255,255,.45);
+    max-width: 520px;
+    line-height: 1.7;
+    font-size: .95rem;
+  }
+
+  /* ── PRODUCTS ── */
+  #produkty { padding-top: 5rem; }
+
+  .products-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--pink));
+    opacity: 0;
+    transition: opacity .25s;
+  }
+  .product-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,.15); box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+  .product-card:hover::before { opacity: 1; }
+
+  .product-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+  .product-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: .4rem;
+    letter-spacing: -0.01em;
+  }
+
+  .product-desc {
+    color: rgba(255,255,255,.45);
+    font-size: .85rem;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+  }
+
+  .product-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .product-price {
+    color: var(--gold);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+
+  .product-btn {
+    background: rgba(255,255,255,.06);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: .4rem .9rem;
+    border-radius: 99px;
+    font-size: .78rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s;
+    letter-spacing: .02em;
+  }
+  .product-btn:hover { background: rgba(255,255,255,.12); }
+
+  .badge-new {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--pink);
+    color: #fff;
+    font-size: .62rem;
+    font-weight: 700;
+    padding: .2rem .55rem;
+    border-radius: 99px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .badge-hot {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--gold);
+    color: #fff;
+    font-size: .62rem;
+    font-weight: 700;
+    padding: .2rem .55rem;
+    border-radius: 99px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  /* ── WHY US ── */
+  #proc-my {
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    max-width: 100%;
+    padding: 5rem 2rem;
+  }
+  #proc-my .inner { max-width: 1200px; margin: 0 auto; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .feature {
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: rgba(255,255,255,.03);
+    border: 1px solid var(--border);
+  }
+
+  .feature-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .feature h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: .4rem;
+    letter-spacing: -0.01em;
+  }
+
+  .feature p {
+    color: rgba(255,255,255,.4);
+    font-size: .85rem;
+    line-height: 1.6;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .review-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+  }
+
+  .stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; letter-spacing: .1em; }
+
+  .review-text {
+    color: rgba(255,255,255,.65);
+    font-size: .9rem;
+    line-height: 1.65;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+
+  .reviewer {
+    display: flex; align-items: center; gap: .75rem;
+  }
+
+  .reviewer-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    background: rgba(255,255,255,.08);
+    flex-shrink: 0;
+  }
+
+  .reviewer-name {
+    font-weight: 600;
+    font-size: .85rem;
+    margin-bottom: .1rem;
+  }
+
+  .reviewer-since {
+    color: rgba(255,255,255,.3);
+    font-size: .75rem;
+  }
+
+  /* ── SOCIAL / CONTACT ── */
+  .social-section {
+    text-align: center;
+    padding: 5rem 2rem;
+  }
+
+  .social-cards {
+    display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+    margin-top: 3rem;
+  }
+
+  .social-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    padding: 2rem 2.5rem;
+    text-decoration: none;
+    color: #fff;
+    min-width: 200px;
+    transition: transform .25s, border-color .25s;
+    text-align: center;
+  }
+  .social-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.2); }
+
+  .social-icon { font-size: 2.5rem; margin-bottom: .75rem; display: block; }
+  .social-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: .25rem;
+  }
+  .social-handle { color: rgba(255,255,255,.4); font-size: .82rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    color: rgba(255,255,255,.25);
+    font-size: .8rem;
+  }
+
+  footer a { color: rgba(255,255,255,.35); text-decoration: none; }
+  footer a:hover { color: rgba(255,255,255,.6); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .stat { padding: 1.2rem 1.5rem; }
+    section { padding: 4rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">PS99<span>Shop</span></a>
+  <ul class="nav-links">
+    <li><a href="#produkty">Produkty</a></li>
+    <li><a href="#proc-my">O nás</a></li>
+    <li><a href="#recenze">Recenze</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+    <li><a href="https://discord.gg/TqYF2JAJNV" class="nav-cta" target="_blank">Discord</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🌟 Nově otevřený shop · Stovky spokojených hráčů</div>
+  <h1>
+    Levnější<br>
+    <span class="accent-blue">nehledejte</span><span class="accent-gold">!</span>
+  </h1>
+  <p>Profesionální obchod pro hráče <strong>Pet Simulator 99</strong>. Huges, Titanici, Gemy, Robuxy — rychlé a bezpečné doručení přímo ve hře.</p>
+  <div class="hero-btns">
+    <a href="#produkty" class="btn-primary">🛒 Prohlédnout produkty</a>
+    <a href="https://discord.gg/TqYF2JAJNV" target="_blank" class="btn-secondary">💬 Discord server</a>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">100+</div>
+      <div class="stat-label">Spokojených zákazníků</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">⚡</div>
+      <div class="stat-label">Rychlé doručení</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">🔒</div>
+      <div class="stat-label">100% Bezpečný obchod</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5★</div>
+      <div class="stat-label">Průměrné hodnocení</div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="produkty">
+  <div class="products-header reveal">
+    <div>
+      <span class="section-tag">🎮 Naše nabídka</span>
+      <h2 class="section-title">Každý si najde své.</h2>
+      <p class="section-sub">Robuxy, gemy, huges, titanici a další — vše ověřeno, vše připraveno k doručení.</p>
+    </div>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card reveal">
+      <div class="badge-hot">HOT</div>
+      <span class="product-emoji">💎</span>
+      <div class="product-name">Gems (Gemy)</div>
+      <div class="product-desc">Velké množství gemů za skvělou cenu. Ideální pro rychlý postup ve hře.</div>
+      <div class="product-footer">
+        <span class="product-price">Cena na soc. sítích</span>
+        <a href="https://discord.gg/TqYF2JAJNV" target="_blank" class="product-btn">Objednat</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="badge-new">NEW</div>
+      <span class="product-emoji">🐾</span>
+      <div class="product-name">Huge Pets</div>
+      <div class="product-desc">Vzácní huge peti z PS99. Výběr z různých druhů, férovými cenami.</div>
+      <div class="product-footer">
+        <span class="product-price">Cena na soc. sítích</span>
+        <a href="https://discord.gg/TqYF2JAJNV" target="_blank" class="product-btn">Objednat</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <span class="product-emoji">🚢</span>
+      <div class="product-name">Titanici</div>
+      <div class="product-desc">Titanici přímo do tvého mailboxu. Jeden z nejžádanějších itemů ve hře.</div>
+      <div class="product-footer">
+        <span class="product-price">Cena na soc. sítích</span>
+        <a href="https://discord.gg/TqYF2JAJNV" target="_blank" class="product-btn">Objednat</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="badge-hot">HOT</div>
+      <span class="product-emoji">🤖</span>
+      <div class="product-name">Robux</div>
+      <div class="product-desc">Robuxy za nejlepší kurz. Rychlé a spolehlivé — bez zbytečného čekání.</div>
+      <div class="product-footer">
+        <span class="product-price">Cena na soc. sítích</span>
+        <a href="https://discord.gg/TqYF2JAJNV" target="_blank" class="product-btn">Objednat</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <span class="product-emoji">🧠</span>
+      <div class="product-name">Steal a Brainrot</div>
+      <div class="product-desc">Itemy ze hry Steal a Brainrot za výhodné ceny přímo do tvého inventáře.</div>
+      <div class="product-footer">
+        <span class="product-price">Cena na soc. sítích</span>
+        <a href="https://discord.gg/TqYF2JAJNV" target="_blank" class="product-btn">Objednat</a>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <span class="product-emoji">📦</span>
+      <div class="product-name">Další herní předměty</div>
+      <div class="product-desc">Máš zájem o jiný item? Napiš nám — nabídku průběžně rozšiřujeme.</div>
+      <div class="product-footer">
+        <span class="product-price">Cena na soc. sítích</span>
+        <a href="https://discord.gg/TqYF2JAJNV" target="_blank" class="product-btn">Napsat</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<div id="proc-my">
+  <div class="inner">
+    <span class="section-tag reveal">✅ Proč my?</span>
+    <h2 class="section-title reveal">Bezpečný obchod,<br>férovýceny.</h2>
+    <div class="features-grid">
+      <div class="feature reveal">
+        <span class="feature-icon">⚡</span>
+        <h3>Rychlé doručení</h3>
+        <p>Každou objednávku vyřizujeme co nejrychleji — přímo trade nebo mailboxem.</p>
+      </div>
+      <div class="feature reveal">
+        <span class="feature-icon">🔒</span>
+        <h3>100% Bezpečné</h3>
+        <p>Nikdy nepožadujeme heslo ani přístup k tvému účtu. Jen čistý trade.</p>
+      </div>
+      <div class="feature reveal">
+        <span class="feature-icon">⭐</span>
+        <h3>Reálné recenze</h3>
+        <p>Stovky pozitivních recenzí od skutečných zákazníků na Instagramu a Discordu.</p>
+      </div>
+      <div class="feature reveal">
+        <span class="feature-icon">💬</span>
+        <h3>Aktivní podpora</h3>
+        <p>Odpovídáme rychle. Každou objednávku řešíme individuálně a profesionálně.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section id="recenze">
+  <span class="section-tag reveal">💬 Co říkají zákazníci</span>
+  <h2 class="section-title reveal">Stovky spokojených<br>hráčů.</h2>
+  <div class="reviews-grid">
+
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Super rychlý trade, gemy dorazily okamžitě. Určitě znovu!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">🎮</div>
+        <div>
+          <div class="reviewer-name">xXGamerXx</div>
+          <div class="reviewer-since">Zákazník · 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Konečně shop kde mi nikdo nechce heslo. Férové ceny, doporučuji všem!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">🐾</div>
+        <div>
+          <div class="reviewer-name">ps99_fan</div>
+          <div class="reviewer-since">Zákazník · 2025</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Titanici za skvělou cenu, rychle a bez problémů. Skvělý obchod!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">🚢</div>
+        <div>
+          <div class="reviewer-name">RobloxKing2025</div>
+          <div class="reviewer-since">Zákazník · 2025</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SOCIAL / CONTACT -->
+<section id="kontakt" class="social-section">
+  <span class="section-tag reveal">📲 Kde nás najdeš</span>
+  <h2 class="section-title reveal">Napiš nám<br>kdykoliv.</h2>
+  <p class="section-sub reveal" style="margin: 0 auto 0;">Ke každé zprávě přistupujeme profesionálně a snažíme se odpovídat co nejrychleji.</p>
+  <div class="social-cards">
+    <a href="https://discord.gg/TqYF2JAJNV" target="_blank" class="social-card reveal">
+      <span class="social-icon">💬</span>
+      <div class="social-name">Discord</div>
+      <div class="social-handle">discord.gg/TqYF2JAJNV</div>
+    </a>
+    <a href="https://www.instagram.com/pet_simulator99_shop" target="_blank" class="social-card reveal">
+      <span class="social-icon">📸</span>
+      <div class="social-name">Instagram</div>
+      <div class="social-handle">@pet_simulator99_shop</div>
+    </a>
+    <a href="https://www.tiktok.com/@pet_simulator99_shop" target="_blank" class="social-card reveal">
+      <span class="social-icon">🎵</span>
+      <div class="social-name">TikTok</div>
+      <div class="social-handle">@pet_simulator99_shop</div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 PS99 Shop · Všechna práva vyhrazena</div>
+  <div>Vytvořeno s ❤️ pro hráče Robloxu</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
